@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} · Student Register</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Student Register</a>
+    <nav>
+    {% set links = [('/', 'Home'), ('/about', 'About'), ('/users', 'Users'), ('/profile', 'Profile'), ('/status', 'Status'), ('/upload', 'Upload')] %}
+    {% set account = [('/dashboard', 'Dashboard'), ('/logout', 'Log out')] if session.user_id else [('/register', 'Register'), ('/login', 'Log in')] %}
+    {% for href, text in links + account %}
+      <a href="{{ href }}" {% if request.path == href %}aria-current="page"{% endif %}>{{ text }}</a>
+    {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% for category, msg in get_flashed_messages(with_categories=true) %}
+      <p class="flash {{ category }}" role="status">{{ msg }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
